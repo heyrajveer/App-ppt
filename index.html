@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Pensioner Services Platform — Banking Concept & Prototype</title>
+  
+  <!-- SEO & Meta -->
+  <meta name="description" content="Institutional Banking Pensioner Mobile Application & Admin Web Portal Concept Presentation. Premium, secure, trustworthy digital banking solution.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- App Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- TOP HEADER & PRESENTATION TOOLBAR -->
+  <header class="top-header" id="mainHeader">
+    <div class="brand-badge">
+      <div class="brand-logo-icon">
+        <i data-lucide="shield-check" style="width: 22px; height: 22px;"></i>
+      </div>
+      <div>
+        <div class="brand-title">Apex Bank • CPPC Pension Platform</div>
+        <div class="brand-subtitle">Digital Services & Administration Concept</div>
+      </div>
+    </div>
+
+    <!-- Mode Switcher (Presentation View vs Interactive Sandbox View) -->
+    <div class="mode-toggle-group">
+      <button class="mode-btn active" id="btnModePresentation" onclick="window.APP.toggleSandboxView()">
+        <i data-lucide="presentation" style="width: 15px;"></i> Presentation Deck
+      </button>
+      <button class="mode-btn" id="btnModeSandbox" onclick="window.APP.toggleSandboxView()">
+        <i data-lucide="layout-dashboard" style="width: 15px;"></i> Live Sandbox Mode
+      </button>
+    </div>
+
+    <!-- Navigation & Controls -->
+    <div class="slide-controls">
+      <button class="btn-icon" onclick="window.APP.prevSlide()" title="Previous Slide (Left Arrow)">
+        <i data-lucide="chevron-left" style="width: 20px;"></i>
+      </button>
+
+      <span class="slide-counter" id="slideCounterText">SLIDE 1 / 12</span>
+
+      <button class="btn-icon" onclick="window.APP.nextSlide()" title="Next Slide (Right Arrow or Space)">
+        <i data-lucide="chevron-right" style="width: 20px;"></i>
+      </button>
+
+      <button class="btn-icon" onclick="window.APP.toggleFullscreen()" title="Toggle Fullscreen (F)">
+        <i data-lucide="maximize-2" style="width: 18px;"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN SLIDE VIEWPORT WRAPPER -->
+  <main class="main-wrapper">
+    <div class="slide-viewport" id="slideViewport">
+      <!-- Active slide rendered dynamically by js/slideViews.js & js/app.js -->
+    </div>
+  </main>
+
+  <!-- FOOTER TOOLBAR & SLIDE DOT NAVIGATOR -->
+  <footer class="presentation-footer">
+    <div style="font-size: 0.8rem; color: #94A3B8; display: flex; align-items: center; gap: 10px;">
+      <span style="display: inline-block; width: 8px; height: 8px; background: var(--emerald-light); border-radius: 50%; box-shadow: 0 0 10px var(--emerald-light);"></span>
+      <span>Banking Concept Prototype • Frontend Interactive Simulation</span>
+    </div>
+
+    <!-- Slide Dot Indicators -->
+    <div class="slide-dots-nav" id="slideDotsNav">
+      <!-- Generated dynamically by app.js -->
+    </div>
+
+    <div style="font-size: 0.75rem; color: #64748B;">
+      Press <kbd style="background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px; color: #FFF;">←</kbd> <kbd style="background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px; color: #FFF;">→</kbd> or <kbd style="background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px; color: #FFF;">Space</kbd> to navigate
+    </div>
+  </footer>
+
+  <!-- GLOBAL INTERACTIVE MODAL BACKDROP CONTAINER -->
+  <div class="modal-backdrop" id="globalModalBackdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle" style="font-family: 'Outfit', sans-serif; font-size: 1.15rem; font-weight: 700;">Modal Title</h3>
+        <button class="btn-icon" onclick="window.FLOWS.closeModal()" style="width: 30px; height: 30px;">
+          <i data-lucide="x" style="width: 18px;"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- Modal body filled dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- JavaScript Modules -->
+  <script src="js/mockData.js"></script>
+  <script src="js/slideViews.js"></script>
+  <script src="js/interactiveFlows.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
